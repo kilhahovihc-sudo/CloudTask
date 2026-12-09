@@ -7,17 +7,39 @@ public class TaskService : ITaskService
 {
     private readonly object _gate = new();
     private readonly List<TaskItem> _tasks = new()
-    {
-        new() { Id = 1, Title = "Изучить Azure" },
-        new() { Id = 2, Title = "Создать API", IsCompleted = true }
-    };
-    private int _nextId = 3;
+{
+    new() { Id = 1, Title = "Изучить Azure App Service",
+            Description = "Прочитать документацию, сделать конспект",
+            IsCompleted = false, Priority = 1 },
+    new() { Id = 2, Title = "Создать API на ASP.NET Core",
+            Description = "Контроллер + сервис + DTO",
+            IsCompleted = true,  Priority = 3 },
+    new() { Id = 3, Title = "Сделать DTO с валидацией",
+            Description = "[Required], [StringLength(100)], [Range(1,3)]",
+            IsCompleted = true,  Priority = 2 },
+    new() { Id = 4, Title = "Подключить DI (Singleton)",
+            Description = "AddSingleton<ITaskService, TaskService>",
+            IsCompleted = true,  Priority = 2 },
+    new() { Id = 5, Title = "Настроить ProblemDetails",
+            Description = "AddProblemDetails + UseExceptionHandler",
+            IsCompleted = false, Priority = 1 },
+    new() { Id = 6, Title = "Проверить CRUD через PowerShell",
+            Description = "GET, POST, PUT, PATCH, DELETE + коды ответов",
+            IsCompleted = false, Priority = 3 },
+    new() { Id = 7, Title = "Сдать лабораторную работу",
+            Description = "Скриншоты 200/201/204/400/404",
+            IsCompleted = false, Priority = 3 },
+    new() { Id = 8, Title = "Подготовиться к лекции 7",
+            Description = "Azure App Service / БД",
+            IsCompleted = false, Priority = 1 }
+};
+private int _nextId = 9;
 
 private static TaskItem Copy(TaskItem t) => new()
 {
     Id = t.Id,
     Title = t.Title,
-    Description = t.Description, // новое
+    Description = t.Description,
     IsCompleted = t.IsCompleted,
     Priority = t.Priority
 };

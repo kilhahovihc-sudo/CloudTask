@@ -485,3 +485,6 @@ bin/
 obj/
 publish/
 azurite-data/
+demo.txt
+demo2.txt
+downloaded.txt
