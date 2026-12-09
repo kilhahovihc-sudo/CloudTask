@@ -1,0 +1,6 @@
+@CloudTask_HostAddress = http://localhost:5096
+
+GET {{CloudTask_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
